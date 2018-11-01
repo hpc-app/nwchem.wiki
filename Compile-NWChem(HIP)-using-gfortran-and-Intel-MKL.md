@@ -43,8 +43,8 @@ pythonvers=2.7`
 `export C_INCLUDE_PATH=/opt/rocm/rocblas/include:$C_INCLUDE_PATH`  
 `export CPLUS_INCLUDE_PATH=$C_INCLUDE_PATH`  
 # 3. Prepare environment variables for NWChem.
-NWChem uses mpi, blase, scalapack libraries. The following file(nwchem-env.sh) is used to set the relative variables.
-nwchem-env.sh
+NWChem uses mpi, blase, scalapack libraries. The following file(nwchem-env.sh) is used to set the relative variables.  
+The content of **nwchem-env.sh**.  
 `export NWCHEM_TOP=/home/nwchem-6.8.1-gfortran`  
 `export NWCHEM_TARGET=LINUX64`  
 
@@ -71,7 +71,12 @@ nwchem-env.sh
 
 `export FC=gfortran`  
 `export CC=gcc`  
-
+# 4 Compile NWChem
+`source /work/soft/profile.d/compiler_intel-compiler-2017.5.239.sh`  
+`source /work/soft/profile.d/mpi_intelmpi-2017.4.239.sh`  
+`source /work/soft/profile.d/rocm-1.8.5.sh`  
+`cd src`  
+`make` 
 
 
 
