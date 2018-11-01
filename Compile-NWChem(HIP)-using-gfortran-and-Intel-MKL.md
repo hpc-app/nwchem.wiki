@@ -45,14 +45,17 @@ pythonvers=2.7`
 # 3. Prepare environment variables for NWChem.
 NWChem uses mpi, blase, scalapack libraries. The following file(nwchem-env.sh) is used to set the relative variables.  
 The content of **nwchem-env.sh**.  
-`export NWCHEM_TOP=/home/nwchem-6.8.1-gfortran`  
+NWCHEM_TOP is the top directory where the NWChem source stores.  
+MPI_LOC is the location where the mpi is installed.  
+These two variables need to change according to the location.  
+`export NWCHEM_TOP=**/home/nwchem-6.8.1-gfortran**`  
 `export NWCHEM_TARGET=LINUX64`  
 
 `export ARMCI_NETWORK=MPI-TS`  
 `export USE_MPI=y`  
 `export USE_MPIF=y`  
 `export USE_MPIF4=y`  
-`export MPI_LOC=/work/soft/mpi/intelmpi/2017.4.239/intel64`  
+`export MPI_LOC=**/work/soft/mpi/intelmpi/2017.4.239/intel64**`  
 `export MPI_INCLUDE=$MPI_LOC/include`  
 `export MPI_LIB="$MPI_LOC/lib -L$MPI_LOC/lib/release_mt"`  
 `export LIBMPI="-lmpifort -lmpi -lmpigi -ldl -lrt -lpthread"`  
