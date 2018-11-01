@@ -42,6 +42,36 @@ pythonvers=2.7`
 `export LD_LIBRARY_PATH=/opt/rocm/rocblas/lib/:$LD_LIBRARY_PATH`  
 `export C_INCLUDE_PATH=/opt/rocm/rocblas/include:$C_INCLUDE_PATH`  
 `export CPLUS_INCLUDE_PATH=$C_INCLUDE_PATH`  
+# 3. Prepare environment variables for NWChem.
+NWChem uses mpi, blase, scalapack libraries. The following file(nwchem-env.sh) is used to set the relative variables.
+nwchem-env.sh
+`export NWCHEM_TOP=/home/nwchem-6.8.1-gfortran`  
+`export NWCHEM_TARGET=LINUX64`  
+
+`export ARMCI_NETWORK=MPI-TS`  
+`export USE_MPI=y`  
+`export USE_MPIF=y`  
+`export USE_MPIF4=y`  
+`export MPI_LOC=/work/soft/mpi/intelmpi/2017.4.239/intel64`  
+`export MPI_INCLUDE=$MPI_LOC/include`  
+`export MPI_LIB="$MPI_LOC/lib -L$MPI_LOC/lib/release_mt"`  
+`export LIBMPI="-lmpifort -lmpi -lmpigi -ldl -lrt -lpthread"`  
+
+`export NWCHEM_MODULES=all`  
+`export USE_NOIO=TRUE`  
+
+`export USE_SCALAPACK=y`  
+`export SCALAPACK="-L$MKLROOT/lib/intel64 -lmkl_scalapack_ilp64 -lmkl_gf_ilp64 -lmkl_core -lmkl_sequential -lmkl_blacs_intelmpi_ilp64 -lpthread -lm"`  
+`export SCALAPACK_SIZE=8`  
+`export BLAS_SIZE=8`  
+`export BLASOPT="-L$MKLROOT/lib/intel64 -lmkl_gf_ilp64 -lmkl_core -lmkl_sequential -lpthread -lm"`  
+
+`export TCE_HIP=y`  
+`export HIP_INCLUDE="-I/opt/rocm/hip/include"`  
+
+`export FC=gfortran`  
+`export CC=gcc`  
+
 
 
 
