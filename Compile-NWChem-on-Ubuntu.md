@@ -1,0 +1,51 @@
+# install intel MKL and MPI libs
+create /etc/apt/sources.list.d/intelproducts.list with content
+```
+deb https://apt.repos.intel.com/intelpython binary/
+deb https://apt.repos.intel.com/mkl all main
+deb https://apt.repos.intel.com/ipp all main
+deb https://apt.repos.intel.com/tbb all main
+deb https://apt.repos.intel.com/daal all main
+deb https://apt.repos.intel.com/mpi all main
+```
+
+install with
+```
+sudo apt update
+sudo apt install intel-mkl-64bit-2018.4-057 intel-mpi-2018.4-057
+```
+
+# build nwchem
+```
+#!/bin/bash                                                                                                                                                                                                 
+
+export NWCHEM_TOP=<path to your nwchem dir>
+export USE_MPI=y
+export MPI_LOC=/opt/intel/compilers_and_libraries/linux/mpi/intel64
+export MPI_INCLUDE=$MPI_LOC/include
+export MPI_LIB="$MPI_LOC/lib -L$MPI_LOC/lib/release_mt"
+export LIBMPI="-lmpifort -lmpi -lmpigi -ldl -lrt -lpthread"
+
+export NWCHEM_TARGET=LINUX64
+export USE_PYTHONCONFIG=y
+export PYTHONVERSION=2.7
+export PYTHONHOME=/usr
+export MKLROOT=/opt/intel/compilers_and_libraries/linux/mkl
+export BLASOPT="-L$MKLROOT/lib/intel64 -lmkl_intel_ilp64 -lmkl_core -lmkl_sequential -lpthread -lm"
+export BLAS_SIZE=8
+export TCE_HIP=y
+export HIP_INCLUDE="-I/opt/rocm/hip/include"
+
+cd $NWCHEM_TOP/src
+make nwchem_config NWCHEM_MODULES="all python"
+make -j24
+```
+
+# partial build
+```
+cd $NWCHEM_TOP/src/tce/ccsd_t
+make clean
+make
+cd $NWCHEM_TOP/src
+make link
+```
