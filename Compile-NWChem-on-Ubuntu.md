@@ -15,9 +15,22 @@ sudo apt update
 sudo apt install intel-mkl-64bit-2018.4-057 intel-mpi-2018.4-057
 ```
 
+# build ARMCI-MPI
+```
+export ARMCI_ROOT=<path to code>
+git clone --depth 10 https://github.com/jeffhammond/armci-mpi.git $ARMCI_ROOT
+cd $ARMCI_ROOT
+./autogen.sh
+mkdir build
+cd build
+MPI_ROOT=/opt/intel/compilers_and_libraries/linux/mpi/intel64 \
+  ../configure MPICC=$MPI_ROOT/bin/mpicc MPIEXEC=$MPI_ROOT/bin/mpirun --prefix=$ARMCI_ROOT/build/install
+make install
+```
+
 # build nwchem
 ```
-#!/bin/bash                                                                                                                                                                                                 
+#!/bin/bash
 
 export NWCHEM_TOP=<path to your nwchem dir>
 export USE_MPI=y
@@ -25,6 +38,9 @@ export MPI_LOC=/opt/intel/compilers_and_libraries/linux/mpi/intel64
 export MPI_INCLUDE=$MPI_LOC/include
 export MPI_LIB="$MPI_LOC/lib -L$MPI_LOC/lib/release_mt"
 export LIBMPI="-lmpifort -lmpi -lmpigi -ldl -lrt -lpthread"
+
+export ARMCI_NETWORK=ARMCI
+export EXTERNAL_ARMCI_PATH=$ARMCI_ROOT/build/install
 
 export NWCHEM_TARGET=LINUX64
 export USE_PYTHONCONFIG=y
@@ -52,7 +68,7 @@ make link
 
 # run test
 ```
-LD_LIBRARY_PATH=/opt/intel/compilers_and_libraries/linux/mkl/lib/intel64:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib/release_mt \
+sudo LD_LIBRARY_PATH=/opt/intel/compilers_and_libraries/linux/mkl/lib/intel64:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib/release_mt \
 PATH=/opt/intel/compilers_and_libraries/linux/mpi/intel64/bin:$PATH \
 mpirun -np 1 $NWCHEM_TOP/bin/LINUX64/nwchem tce_benene.nw
 ```
