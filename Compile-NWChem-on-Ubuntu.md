@@ -13,9 +13,12 @@ install with
 ```
 sudo apt update
 sudo apt install intel-mkl-64bit-2018.4-057 intel-mpi-2018.4-057
+
 ```
+Note, intel-mpi has a known issue since 2019.0-045 and 2019.1-053, that the mpi app would crash. Although there're some workarounds, we sugguest you start with 2018.4-057 instead until the issue has been fixed.
 
 # build ARMCI-MPI
+This is required only when you choose ARMCI_NETWORK=ARMCI
 ```
 export ARMCI_ROOT=<path to code>
 git clone --depth 10 https://github.com/jeffhammond/armci-mpi.git $ARMCI_ROOT
@@ -39,7 +42,7 @@ export MPI_INCLUDE=$MPI_LOC/include
 export MPI_LIB="$MPI_LOC/lib -L$MPI_LOC/lib/release_mt"
 export LIBMPI="-lmpifort -lmpi -lmpigi -ldl -lrt -lpthread"
 
-export ARMCI_NETWORK=ARMCI
+export ARMCI_NETWORK=ARMCI   #Other Option could be MPI-PR
 export EXTERNAL_ARMCI_PATH=$ARMCI_ROOT/build/install
 
 export NWCHEM_TARGET=LINUX64
@@ -72,3 +75,4 @@ sudo LD_LIBRARY_PATH=/opt/intel/compilers_and_libraries/linux/mkl/lib/intel64:/o
 PATH=/opt/intel/compilers_and_libraries/linux/mpi/intel64/bin:$PATH \
 mpirun -np 1 $NWCHEM_TOP/bin/LINUX64/nwchem tce_benene.nw
 ```
+If ARMCI_NETWORK=MPI-PR, it requires np > 1 for each node
