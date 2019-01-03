@@ -9,6 +9,11 @@ deb https://apt.repos.intel.com/daal all main
 deb https://apt.repos.intel.com/mpi all main
 ```
 
+Add the key
+```
+wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS-2019.PUB | sudo apt-key add -
+```
+
 install with
 ```
 sudo apt update
