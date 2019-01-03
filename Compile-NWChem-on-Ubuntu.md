@@ -37,6 +37,11 @@ make install
 ```
 
 # build nwchem
+* Install gfortran
+```
+sudo apt install gfortran
+```
+* Run install.sh filled with followings
 ```
 #!/bin/bash
 
