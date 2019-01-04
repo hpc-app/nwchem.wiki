@@ -1,3 +1,21 @@
+# Environment
+* ROCm
+  * 1.9-307 (OK)
+  * 2.0.89 (known issue: [[ROCm 2.0] [C] failed to build C code including hip_runtime_api.h](https://github.com/ROCm-Developer-Tools/HIP/issues/846))
+* OS
+  * Ubuntu 16.04 (OK)
+  * Ubuntu 18.04, there are link errors (unknown reason)
+```
+...
+/home/zjunwei/repo/nwchem/src/util/corr_mk_ref.F:244: undefined reference to `ma_push_get_'
+/home/zjunwei/repo/nwchem/src/util/corr_mk_ref.F:445: undefined reference to `ma_alloc_get_'
+/home/zjunwei/repo/nwchem/src/util/corr_mk_ref.F:449: undefined reference to `ma_alloc_get_'
+/home/zjunwei/repo/nwchem/src/util/corr_mk_ref.F:520: undefined reference to `ma_pop_stack_'
+/home/zjunwei/repo/nwchem/src/util/corr_mk_ref.F:522: undefined reference to `ma_pop_stack_'
+clang-8: error: linker command failed with exit code 1 (use -v to see invocation)
+/bin/rm -f nwchem.o stubs.o
+```
+
 # install intel MKL and MPI libs
 create /etc/apt/sources.list.d/intelproducts.list with content
 ```
