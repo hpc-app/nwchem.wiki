@@ -101,6 +101,7 @@ make link
 ```
 sudo LD_LIBRARY_PATH=/opt/intel/compilers_and_libraries/linux/mkl/lib/intel64:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries/linux/mpi/intel64/lib/release_mt \
 PATH=/opt/intel/compilers_and_libraries/linux/mpi/intel64/bin:$PATH \
-mpirun -np 1 $NWCHEM_TOP/bin/LINUX64/nwchem tce_benene.nw
+HCC_LAZYINIT="ON" \
+mpirun -np 1 --allow-run-as-root $NWCHEM_TOP/bin/LINUX64/nwchem tce_benene.nw
 ```
 If ARMCI_NETWORK=MPI-PR, it requires np > 1 for each node
