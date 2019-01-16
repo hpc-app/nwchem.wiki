@@ -82,6 +82,7 @@ export BLASOPT="-L$MKLROOT/lib/intel64 -lmkl_intel_ilp64 -lmkl_core -lmkl_sequen
 export BLAS_SIZE=8
 export TCE_HIP=y
 export HIP_INCLUDE="-I/opt/rocm/hip/include"
+export HIP_LIBS="-L/opt/rocm/hip/lib -lhip_hcc"
 
 cd $NWCHEM_TOP/src
 make nwchem_config NWCHEM_MODULES="all python"
