@@ -51,7 +51,7 @@ These two variables need to change according to the location.
 `export NWCHEM_TOP=**/home/nwchem-6.8.1-gfortran**`  
 `export NWCHEM_TARGET=LINUX64`  
 
-`export ARMCI_NETWORK=MPI-TS`  
+`export ARMCI_NETWORK=MPI-PR`  
 `export USE_MPI=y`  
 `export USE_MPIF=y`  
 `export USE_MPIF4=y`  
